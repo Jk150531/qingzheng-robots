@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>建筑机器人 · 15 类施工装备交互图鉴</title>
+<title>建筑机器人 · 18 类施工装备交互图鉴</title>
 <style>
 :root{
   --bg:#06070a; --bg2:#0c0e13; --card:rgba(20,23,29,.66); --card2:rgba(26,30,37,.6);
@@ -201,8 +201,8 @@ footer b{color:var(--sub)}
 
 <header class="hero wrap">
   <div class="hero-logo"><img src="assets/logo-icon.png" alt="青正 QINGZHENG"></div>
-  <div class="kicker">QINGZHENG · Construction Robotics · 15 Units</div>
-  <h1>十五类建筑机器人<br><span class="g">从整平到放样，一站看懂</span></h1>
+  <div class="kicker">QINGZHENG · Construction Robotics · 18 Units</div>
+  <h1>十八类建筑机器人<br><span class="g">从整平到放样，一站看懂</span></h1>
   <p class="lead">对照《建筑机器人操作人员培训教材》梳理的楼地面、部品安装、装饰装修、运维修复、测量五大类装备。真机实拍图配结构组成与作业要点，滚动浏览即可完成一轮认知。</p>
   <div class="stats">
     <div class="stat"><div class="num" id="statCount"></div><div class="lbl">机器人装备</div></div>
@@ -243,8 +243,8 @@ const ROBOTS = [
     tags:["振捣","刮平","激光找平"] },
   { id:"screed", group:"楼地面混凝土类", anchor:"floor", name:"混凝土抹平机器人", en:"SCREED FINISHING",
     photo:"assets/img/screed.jpg",
-    desc:"混凝土初凝阶段提浆、二次精平收面，粉色轮式机身，前端摆臂带抹平横梁辊。",
-    parts:"行走底盘 · 机身柜 · 摆臂支架 · 抹平横梁/辊 · 控制系统",
+    desc:"混凝土初凝阶段提浆、二次精平收面，粉色四轮机身，双立柱信号灯标定，前端长横梁配提浆压辊一次收面。",
+    parts:"四轮底盘 · 机身柜 · 双立柱信号柱 · 抹平横梁 · 提浆压辊 · 控制系统",
     ops:"控制行走速度与下压量；观察表面泛浆，避免同一部位重复研磨。",
     tags:["提浆","二次精平"] },
   { id:"trowel", group:"楼地面混凝土类", anchor:"floor", name:"混凝土抹光机器人", en:"POWER TROWEL",
@@ -274,10 +274,32 @@ const ROBOTS = [
     tags:["研磨","基面处理"] },
   { id:"coat", group:"装饰装修类", anchor:"decor", name:"地坪涂敷机器人", en:"COATING APPLICATOR",
     photo:"assets/img/coat.jpg",
+    model:"robot3d-coat/",
     desc:"基面上自动涂敷地坪漆，粉色机身配前伸摆臂与涂敷辊/刮板，控制涂层厚度与均匀度。",
     parts:"轮式底盘 · 机身涂料箱 · 摆臂支架 · 涂敷辊架 · 路径规划系统",
     ops:"基面干燥清洁；按路径往返涂敷；避免漏涂、堆积与交界接槎。",
     tags:["地坪漆","涂布"] },
+  { id:"bmr", group:"装饰装修类", anchor:"decor", name:"BMR 博匠机器人", en:"BMR BOJIANG",
+    photo:"assets/img/bmr.jpg",
+    model:"robot3d-bmr/",
+    desc:"博智林 BMR 系列，粉色箱体机身配灰布罩多轴臂，臂端带作业末端，侧面挂 BMR 紫色铭牌。",
+    parts:"轮式底盘 · 箱体机身 · 灰布罩多轴臂 · 橙色关节 · BMR 铭牌 · 控制面板",
+    ops:"作业前核对接地与防护布罩；运行中注意臂展半径内清场；收工后收回臂架再转场。",
+    tags:["多轴臂","室内作业"] },
+  { id:"yulong", group:"装饰装修类", anchor:"decor", name:"驭龙 3800 RRO", en:"YULONG 3800 RRO",
+    photo:"assets/img/yulong.jpg",
+    model:"robot3d-yulong/",
+    desc:"博智林驭龙 3800 RRO，履带式底盘配整体式箱体机身，后部集中布置液压件与管路接口。",
+    parts:"履带底盘 · 箱体机身 · 后部液压组件 · 管路接口 · 检修门 · 铭牌与警示标",
+    ops:"履带行走先探明地面承载与坡度；液压件定期检漏；转场用专用坡道上下。",
+    tags:["履带底盘","箱体式"] },
+  { id:"shaftbox", group:"装饰装修类", anchor:"decor", name:"竖箱式腻子机", en:"VERTICAL PUTTY UNIT",
+    photo:"assets/img/shaftbox.jpg",
+    model:"robot3d-shaftbox/",
+    desc:"立式高箱结构，正面上部为操作与料路区，下部大面积圆孔散热板，四角立柱配万向轮组。",
+    parts:"万向轮组 · 立柱框架 · 竖箱机体 · 圆孔散热板 · 上部料路区 · 控制面板",
+    ops:"就位后锁定脚轮再通电；散热板保持通畅不遮挡；每班清理料路残留。",
+    tags:["腻子","立式箱体"] },
   { id:"putty", group:"装饰装修类", anchor:"decor", name:"腻子喷涂机器人", en:"PUTTY SPRAYER",
     photo:"assets/img/putty.jpg",
     desc:"室内墙面、顶面腻子喷涂，橙色立式机身配六轴机械臂与打磨/喷涂末端，AI 规划路径。",

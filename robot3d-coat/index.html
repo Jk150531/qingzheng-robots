@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a090c">
+<title>博智林 地坪涂敷机器人 · 3D 展厅</title>
+<style>
+  :root{
+    --line:rgba(255,255,255,.10);
+    --txt:#f2eef4;
+    --dim:#9d95a8;
+    --pink:#ff4f9a;
+    --pink-soft:rgba(255,79,154,.14);
+    --glass:rgba(22,20,26,.72);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(120% 80% at 50% 8%, #2a2233 0%, #141018 42%, #08070a 100%);
+    color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    overflow:hidden;height:100dvh;display:flex;flex-direction:column;position:relative;
+  }
+  body::after{
+    content:"";position:absolute;left:50%;bottom:-14vh;transform:translateX(-50%);
+    width:150vw;height:60vh;pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(255,79,154,.15) 0%, rgba(160,110,255,.07) 38%, transparent 68%);
+    filter:blur(6px);
+  }
+  .hud-top{
+    position:relative;z-index:5;padding:max(16px,env(safe-area-inset-top)) 20px 0 20px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none;
+  }
+  .brand{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.18em;color:var(--dim);margin-bottom:9px}
+  .brand i{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);display:block}
+  h1{font-size:clamp(18px,3.2vw,28px);font-weight:700;line-height:1.2}
+  .sub{margin-top:5px;font-size:11px;color:var(--dim);letter-spacing:.12em}
+  .badges{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
+  .badge{font-size:10px;letter-spacing:.05em;color:#cfc7d8;border:1px solid var(--line);background:var(--glass);padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+  .stage{position:relative;flex:1;min-height:0;z-index:2}
+  .stage canvas{display:block;width:100%;height:100%;touch-action:none}
+
+  .loader{
+    position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:rgba(8,7,10,.5);transition:opacity .45s ease, visibility .45s;
+  }
+  .loader.done{opacity:0;visibility:hidden;pointer-events:none}
+  .ring{width:52px;height:52px;position:relative}
+  .ring svg{transform:rotate(-90deg);width:100%;height:100%}
+  .ring circle{fill:none;stroke-width:3}
+  .ring .bg{stroke:rgba(255,255,255,.09)}
+  .ring .fg{stroke:var(--pink);stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;transition:stroke-dashoffset .25s linear;filter:drop-shadow(0 0 6px rgba(255,79,154,.55))}
+  .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:600}
+  .ld-txt{font-size:12px;color:#c3bbcd;letter-spacing:.08em}
+  .ld-note{font-size:10.5px;color:#6d6577;letter-spacing:.05em;text-align:center;padding:0 24px;line-height:1.6}
+
+  .fallback{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;padding:8px 10px 4px;gap:8px}
+  .fallback.on{display:flex}
+  .fb-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fb-grid figure{position:relative;border-radius:12px;overflow:hidden;background:#17141c;border:1px solid var(--line)}
+  .fb-grid img{width:100%;height:100%;object-fit:contain;display:block}
+  .fb-grid figcaption{position:absolute;left:8px;bottom:6px;font-size:10px;color:#b9b1c4;background:rgba(0,0,0,.5);padding:2px 7px;border-radius:99px}
+  .fb-tip{text-align:center;font-size:11px;color:#8b8298;letter-spacing:.06em;padding-bottom:4px;line-height:1.5}
+
+  .hud-bottom{position:relative;z-index:6;padding:0 14px max(14px,env(safe-area-inset-bottom)) 14px}
+  .views{display:flex;gap:7px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#ded7e6;
+    border:1px solid var(--line);background:var(--glass);padding:7px 12px;border-radius:999px;
+    transition:.18s;white-space:nowrap;cursor:pointer;user-select:none;
+  }
+  .chip.on{background:var(--pink-soft);border-color:rgba(255,79,154,.6);color:#fff}
+  .meta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:10px;color:#6f6779;letter-spacing:.06em}
+  .hint{
+    position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:4;
+    font-size:11px;color:#8b8298;letter-spacing:.08em;background:rgba(12,10,15,.62);
+    border:1px solid var(--line);padding:7px 13px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap;
+  }
+  .hint.hide{opacity:0}
+
+  #btnH{display:none}
+  @media (max-width:560px){
+    .badges{display:none}
+    .chip{padding:6px 10px;font-size:11px}
+    .meta{font-size:9px;gap:9px}
+  }
+</style>
+</head>
+<body>
+
+<div class="hud-top">
+  <div>
+    <div class="brand"><i></i>博智林机器人 · BZLRobotics</div>
+    <h1>地坪涂敷机器人</h1>
+    <div class="sub">COATING APPLICATOR　·　HY3D 3.6 高精重建</div>
+  </div>
+  <div class="badges">
+    <div class="badge" id="bdFace">30 万面</div>
+    <div class="badge">PBR · 2K 贴图</div>
+  </div>
+</div>
+
+<div class="stage" id="stage"></div>
+
+<div class="fallback" id="fallback">
+  <div class="fb-grid">
+    <figure><img src="assets/poster_side.webp" alt="侧面"><figcaption>侧面</figcaption></figure>
+    <figure><img src="assets/poster_45.webp" alt="45 度"><figcaption>45°</figcaption></figure>
+    <figure><img src="assets/poster_front.webp" alt="正面"><figcaption>正面</figcaption></figure>
+    <figure><img src="assets/poster_back.webp" alt="背面"><figcaption>背面</figcaption></figure>
+  </div>
+  <div class="fb-tip" id="fbTip">当前环境没能启动 3D 渲染，先看四视图</div>
+</div>
+
+<div class="hint" id="hint">拖动旋转 · 双指缩放</div>
+
+<div class="loader" id="loader">
+  <div class="ring">
+    <svg viewBox="0 0 56 56">
+      <circle class="bg" cx="28" cy="28" r="24"></circle>
+      <circle class="fg" id="arc" cx="28" cy="28" r="24"></circle>
+    </svg>
+    <b id="pct">0%</b>
+  </div>
+  <div class="ld-txt" id="ldTxt">正在加载模型</div>
+  <div class="ld-note" id="ldNote">15 MB · 约 30 万面 · 拖动能看清面板与警示贴</div>
+</div>
+
+<div class="hud-bottom">
+  <div class="views">
+    <button class="chip" id="btnBack" type="button">← 返回图鉴</button>
+    <div class="chip on" data-az="38">45°</div>
+    <div class="chip" data-az="0">正面</div>
+    <div class="chip" data-az="90">侧面</div>
+    <div class="chip" data-az="180">背面</div>
+    <div class="chip on" id="btnSpin">自转</div>
+    <div class="chip on" id="btnQ">流畅</div>
+    <div class="chip" id="btnH">高清</div>
+  </div>
+  <div class="meta">
+    <span>拖动可看铭牌与二维码</span>
+    <span>·</span>
+    <span>腾讯混元 3D 重建</span>
+  </div>
+</div>
+
+<div id="dbg" style="display:none"></div>
+<script type="module" src="./assets/app.js"></script>
+</body>
+</html>
