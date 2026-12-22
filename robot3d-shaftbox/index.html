@@ -41,10 +41,14 @@
 
   .stage{position:relative;flex:1;min-height:0;z-index:2}
   .stage canvas{display:block;width:100%;height:100%;touch-action:none}
+  .stage .ps{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;pointer-events:none;
+    transition:opacity .75s ease, visibility .75s;}
+  .stage .ps.out{opacity:0;visibility:hidden}
+  .stage canvas{position:relative;z-index:2}
 
   .loader{
     position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    background:rgba(8,7,10,.5);transition:opacity .45s ease, visibility .45s;
+    background:rgba(8,7,10,.34);transition:opacity .45s ease, visibility .45s;
   }
   .loader.done{opacity:0;visibility:hidden;pointer-events:none}
   .ring{width:52px;height:52px;position:relative}
@@ -98,11 +102,11 @@
   </div>
   <div class="badges">
     <div class="badge" id="bdFace">30 万面</div>
-    <div class="badge">PBR · 2K 贴图</div>
+    <div class="badge">PBR · 1K 贴图</div>
   </div>
 </div>
 
-<div class="stage" id="stage"></div>
+<div class="stage" id="stage"><img id="poster" class="ps" src="assets/poster_front.webp" alt=""></div>
 
 <div class="fallback" id="fallback">
   <div class="fb-grid">
@@ -125,7 +129,7 @@
     <b id="pct">0%</b>
   </div>
   <div class="ld-txt" id="ldTxt">正在加载模型</div>
-  <div class="ld-note" id="ldNote">15 MB · 约 30 万面 · 正背面双视角重建</div>
+  <div class="ld-note" id="ldNote">3.4 MB · 约 30 万面 · 正背面双视角重建</div>
 </div>
 
 <div class="hud-bottom">
