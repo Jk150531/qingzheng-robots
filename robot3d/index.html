@@ -6,7 +6,14 @@
 <meta name="theme-color" content="#0a090c">
 
 <link rel="icon" href="data:,">
-<link rel="preload" href="assets/grinder_mid.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low">
+<link rel="preload" href="assets/grinder_mid_m.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: coarse)">
+<link rel="preload" href="assets/grinder_mid.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: fine)">
+<link rel="preload" href="assets/grinder_mid_m.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: coarse)">
+<link rel="preload" href="assets/grinder_mid.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: fine)">
+<link rel="preload" href="assets/grinder_mid_m.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: coarse)">
+<link rel="preload" href="assets/grinder_mid.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: fine)">
+<link rel="preload" href="assets/grinder_mid_m.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: coarse)">
+<link rel="preload" href="assets/grinder_mid.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: fine)">
 <title>博智林 地坪研磨机器人 · 3D 展厅</title>
 <style>
   :root{
@@ -154,5 +161,6 @@
 
 <div id="dbg" style="display:none"></div>
 <script type="module" src="./assets/app.js"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
