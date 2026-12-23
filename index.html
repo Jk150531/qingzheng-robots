@@ -128,6 +128,12 @@ nav.top{position:fixed;top:0;left:0;right:0;z-index:50;
 .card .pic .idx b{color:var(--acc2)}
 .card .tag{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;gap:6px;flex-wrap:wrap}
 .card .tag span{font-size:11px;padding:5px 11px;border-radius:8px;background:rgba(14,17,21,.82);border:1px solid var(--line2);color:var(--sub);backdrop-filter:blur(6px)}
+.card .shots{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;gap:6px}
+.card .shots .shot{width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.32);border-radius:8px;overflow:hidden;background:rgba(10,12,16,.55);cursor:pointer;backdrop-filter:blur(6px);transition:border-color .25s,transform .25s}
+.card .shots .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:none;transform:none!important}
+.card .shots .shot:hover{transform:translateY(-2px)}
+.card .shots .shot.on{border-color:var(--acc2)}
+@media(max-width:960px){.card .shots .shot{width:32px;height:32px}}
 .card .body{padding:24px 24px 26px;transform:translateZ(22px)}
 .card .name{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .card .en{font-size:11.5px;color:var(--sub2);margin-top:4px;letter-spacing:.14em}
@@ -236,114 +242,114 @@ footer b{color:var(--sub)}
 <script>
 const ROBOTS = [
   { id:"level", group:"楼地面混凝土类", anchor:"floor", name:"混凝土整平机器人", en:"CONCRETE LEVELING",
-    photo:"assets/img/level.jpg",
+    photo:"assets/img/level.jpg", views:["assets/img/views/level_1.webp","assets/img/views/level_2.webp"],
     desc:"混凝土浇筑阶段振捣、刮平、收面并控制标高，激光找平系统控制板面平整度，四轮大胎越野底盘。",
     parts:"四轮越野底盘 · 激光信号柱 · 振捣/刮板机构 · 发动机舱 · 控制系统 · 供电系统",
     ops:"作业前点检设备与场地；机器人负责大面积整平，人工补边角、模板边与钢筋密集区；完成后覆盖成品保护。",
     tags:["振捣","刮平","激光找平"] },
   { id:"screed", group:"楼地面混凝土类", anchor:"floor", name:"混凝土抹平机器人", en:"SCREED FINISHING",
-    photo:"assets/img/screed.jpg",
+    photo:"assets/img/screed.jpg", views:["assets/img/views/screed_1.webp","assets/img/views/screed_2.webp"],
     desc:"混凝土初凝阶段提浆、二次精平收面，粉色四轮机身，双立柱信号灯标定，前端长横梁配提浆压辊一次收面。",
     parts:"四轮底盘 · 机身柜 · 双立柱信号柱 · 抹平横梁 · 提浆压辊 · 控制系统",
     ops:"控制行走速度与下压量；观察表面泛浆，避免同一部位重复研磨。",
     tags:["提浆","二次精平"] },
   { id:"trowel", group:"楼地面混凝土类", anchor:"floor", name:"混凝土抹光机器人", en:"POWER TROWEL",
-    photo:"assets/img/trowel.jpg",
+    photo:"assets/img/trowel.jpg", views:["assets/img/views/trowel_1.webp","assets/img/views/trowel_2.webp"],
     desc:"混凝土终凝阶段二次提浆、压实及收光，座驾式双盘抹光机，带座椅、操纵杆与护栏。",
     parts:"双抹光盘 · 发动机舱 · 驾驶座椅 · 操纵杆组 · 防护护栏 · 轮组",
     ops:"把握终凝时机；多台分区作业时错开时间间隔；检查表面无龟裂、起砂、脱皮。",
     tags:["压实","收光"] },
   { id:"panelMove", group:"部品部件安装类", anchor:"panel", name:"墙板搬运机器人", en:"PANEL HANDLING",
-    photo:"assets/img/panelMove.jpg",
+    photo:"assets/img/panelMove.jpg", views:["assets/img/views/panelMove_1.webp","assets/img/views/panelMove_2.webp"],
     desc:"ALC 条板、陶粒混凝土板等墙板短距离运输与放置，蓝色轮式底盘配竖向门架。",
     parts:"轮式底盘 · 竖向门架 · 液压顶升 · 条板托架 · 控制系统",
     ops:"搬运路径无障碍；固定机构夹紧后再转运；就位后解除固定再撤离。",
     tags:["转运","夹紧固定"] },
   { id:"panelInstall", group:"部品部件安装类", anchor:"panel", name:"墙板安装机器人", en:"PANEL INSTALLATION",
-    photo:"assets/img/panelInstall.jpg",
+    photo:"assets/img/panelInstall.jpg", views:["assets/img/views/panelInstall_1.webp","assets/img/views/panelInstall_2.webp"],
     desc:"材料夹取、转运及立板定位，视觉识别、距离与重力感知，门架举升托住墙板就位。",
     parts:"轮式底盘 · 门架立柱 · 升降油缸 · 夹抱机构 · 待安装墙板 · 控制系统",
     ops:"核对板型与编号；定位调整垂直与平整度；角码固定牢固后再松夹具。",
     tags:["立板","定位安装"] },
   { id:"grind", group:"装饰装修类", anchor:"decor", name:"地坪研磨机器人", en:"FLOOR GRINDER",
-    photo:"assets/img/grind.jpg",
+    photo:"assets/img/grind.jpg", views:["assets/img/views/grind_1.webp","assets/img/views/grind_2.webp"],
     model:"robot3d/",
     desc:"对混凝土地坪打磨找平，粉色整机带顶部除尘集尘桶、吸尘软管、前研磨盘与侧轮。",
     parts:"行走底盘 · 前置研磨盘组 · 电机舱 · 顶部集尘桶 · 吸尘软管 · 侧轮/万向轮",
     ops:"分粗磨、细磨遍次；吸尘收集粉尘；检查基面平整度与无明显划痕。",
     tags:["研磨","基面处理"] },
   { id:"coat", group:"装饰装修类", anchor:"decor", name:"地坪涂敷机器人", en:"COATING APPLICATOR",
-    photo:"assets/img/coat.jpg",
+    photo:"assets/img/coat.jpg", views:["assets/img/views/coat_1.webp","assets/img/views/coat_2.webp"],
     model:"robot3d-coat/",
     desc:"基面上自动涂敷地坪漆，粉色机身配前伸摆臂与涂敷辊/刮板，控制涂层厚度与均匀度。",
     parts:"轮式底盘 · 机身涂料箱 · 摆臂支架 · 涂敷辊架 · 路径规划系统",
     ops:"基面干燥清洁；按路径往返涂敷；避免漏涂、堆积与交界接槎。",
     tags:["地坪漆","涂布"] },
   { id:"bmr", group:"装饰装修类", anchor:"decor", name:"BMR 博匠机器人", en:"BMR BOJIANG",
-    photo:"assets/img/bmr.jpg",
+    photo:"assets/img/bmr.jpg", views:["assets/img/views/bmr_1.webp","assets/img/views/bmr_2.webp"],
     model:"robot3d-bmr/",
     desc:"博匠 BMR 系列墙面腻子打磨机，粉色双节箱体（上节控制柜带按钮面板、下节百叶散热格栅）配灰布罩多轴臂，臂端带打磨作业头，侧面挂 BMR 紫色铭牌。",
     parts:"轮式底盘 · 箱体机身 · 灰布罩多轴臂 · 橙色关节 · BMR 铭牌 · 控制面板",
     ops:"作业前核对接地与防护布罩；运行中注意臂展半径内清场；收工后收回臂架再转场。",
     tags:["多轴臂","室内作业"] },
   { id:"yulong", group:"装饰装修类", anchor:"decor", name:"驭龙 3800 PRO", en:"YULONG 3800 PRO",
-    photo:"assets/img/yulong.jpg",
+    photo:"assets/img/yulong.jpg", views:["assets/img/views/yulong_1.webp","assets/img/views/yulong_2.webp"],
     model:"robot3d-yulong/",
     desc:"博智林驭龙 3800 PRO，整体式粉色箱体机身，四轮式底盘，顶部立式作业机构与管路，侧面检修门，机身印博智林铭牌。",
     parts:"轮式底盘 · 整体箱体机身 · 顶部立式作业机构 · 检修门 · 博智林铭牌 · 警示标",
     ops:"进场先探明地面承载与坡度；作业前检查顶部机构与管路接口；转场收回机构低速行驶。",
     tags:["轮式底盘","箱体式"] },
   { id:"shaftbox", group:"装饰装修类", anchor:"decor", name:"竖箱式腻子机", en:"VERTICAL PUTTY UNIT",
-    photo:"assets/img/shaftbox.jpg",
+    photo:"assets/img/shaftbox.jpg", views:["assets/img/views/shaftbox_1.webp","assets/img/views/shaftbox_2.webp"],
     model:"robot3d-shaftbox/",
     desc:"立式高箱结构，正面上部为操作与料路区，下部大面积圆孔散热板，四角立柱配万向轮组。",
     parts:"万向轮组 · 立柱框架 · 竖箱机体 · 圆孔散热板 · 上部料路区 · 控制面板",
     ops:"就位后锁定脚轮再通电；散热板保持通畅不遮挡；每班清理料路残留。",
     tags:["腻子","立式箱体"] },
   { id:"putty", group:"装饰装修类", anchor:"decor", name:"墙面腻子打磨机器人", en:"WALL PUTTY SANDER",
-    photo:"assets/img/putty.jpg",
+    photo:"assets/img/putty.jpg", views:["assets/img/views/putty_1.webp","assets/img/views/putty_2.webp"],
     desc:"万石科技橙色立式机身配六轴机械臂与圆形打磨盘末端，贴墙恒力打磨，AI 规划路径。",
     parts:"轮式底盘 · 立式升降柜 · 六轴机械臂 · 打磨盘末端 · 集尘系统 · 视觉路径系统",
     ops:"打磨前清空作业面并做成品保护；控制贴墙压力与走位速度；检查无漏磨、无过磨。",
     tags:["腻子","打磨"] },
   { id:"paint", group:"装饰装修类", anchor:"decor", name:"乳胶漆喷涂机器人", en:"PAINT SPRAYER",
-    photo:"assets/img/paint.jpg",
+    photo:"assets/img/paint.jpg", views:["assets/img/views/paint_1.webp","assets/img/views/paint_2.webp"],
     desc:"墙面顶面乳胶漆喷涂作业，橙色高柜机身配机械臂与喷涂末端，涂层均匀、色泽一致。",
     parts:"轮式底盘 · 高柜机身 · 机械臂 · 喷涂枪组 · 涂料系统 · 控制系统",
     ops:"保护地面与不需喷涂部位；漆膜干燥前避免触碰；复检色泽均匀度。",
     tags:["乳胶漆","面漆"] },
   { id:"tile", group:"装饰装修类", anchor:"decor", name:"地砖铺贴机器人", en:"TILE LAYING",
-    photo:"assets/img/tile.jpg",
+    photo:"assets/img/tile.jpg", views:["assets/img/views/tile_1.webp","assets/img/views/tile_2.webp"],
     desc:"地砖/石材摊铺、铺贴与找平压实，青色底盘配取砖斜面仓与机械臂取砖压盘。",
     parts:"底盘 · 取砖斜面仓 · 机械臂 · 铺贴压盘 · 砂浆/胶料供给 · 定位系统",
     ops:"预排砖、核对规格；控制砂浆饱满度；敲击压实并核对缝宽与平整度。",
     tags:["铺贴","找平压实"] },
   { id:"pipeDetect", group:"运维修复类", anchor:"repair", name:"管道检测机器人", en:"PIPE INSPECTION",
-    photo:"assets/img/pipeDetect.jpg",
+    photo:"assets/img/pipeDetect.jpg", views:["assets/img/views/pipeDetect_1.webp","assets/img/views/pipeDetect_2.webp"],
     desc:"地下排水管道内窥检测，银色双履带爬行底盘，前置升降摄像云台与照明。",
     parts:"双履带底盘 · 升降云台 · 旋转摄像镜头 · 照明灯组 · 线缆收放 · 上位机",
     ops:"作业前检查线缆与密封；爬行观察裂缝、渗漏、堵塞；记录缺陷位置与影像。",
     tags:["内窥","缺陷采集"] },
   { id:"pipeRepair", group:"运维修复类", anchor:"repair", name:"管网维修机器人", en:"PIPE REPAIR",
-    photo:"assets/img/pipeRepair.jpg",
+    photo:"assets/img/pipeRepair.jpg", views:["assets/img/views/pipeRepair_1.webp","assets/img/views/pipeRepair_2.webp"],
     desc:"进入管网完成局部修复、注浆或部件更换，履带底盘配剪式升降臂与修复作业头。",
     parts:"双履带底盘 · 剪式升降臂 · 修复作业头 · 传感检测 · 连接线缆 · 控制系统",
     ops:"确认修复方案与点位；作业后复测管道通畅性与密封性。",
     tags:["修复","特种作业"] },
   { id:"facade", group:"运维修复类", anchor:"repair", name:"幕墙清洗机器人", en:"FACADE CLEANER",
-    photo:"assets/img/facade.jpg",
+    photo:"assets/img/facade.jpg", views:["assets/img/views/facade_1.webp","assets/img/views/facade_2.webp"],
     desc:"高空外立面幕墙清洗，蓝白吸附式机身，四角吸盘转轮与上下清洗滚刷，替代人员高空作业。",
     parts:"吸附吸盘组 · 转轮行走机构 · 上下清洗滚刷 · 供水回收 · 安全系统 · 控制系统",
     ops:"作业前核验吊挂与吸附安全；清洗废液回收；风力超标时停止作业。",
     tags:["高空清洗","幕墙"] },
   { id:"measure", group:"测量类", anchor:"measure", name:"实测实量机器人", en:"DIMENSION SURVEY",
-    photo:"assets/img/measure.jpg",
+    photo:"assets/img/measure.jpg", views:["assets/img/views/measure_1.webp","assets/img/views/measure_2.webp"],
     desc:"自动完成墙面、地面、开间尺寸与平整度实测实量采集，黄色全站仪式机身立于三脚架。",
     parts:"三脚架 · 仪器头 · 测距传感器组 · 视觉识别 · 数据采集系统 · 天线",
     ops:"设定测点与路线；自动采集并生成实测数据；人工复核异常测点。",
     tags:["测距","数据采集"] },
   { id:"layOut", group:"测量类", anchor:"measure", name:"建筑放样机器人", en:"LAYOUT ROBOT",
-    photo:"assets/img/layOut.jpg",
+    photo:"assets/img/layOut.jpg", views:["assets/img/views/layOut_1.webp","assets/img/views/layOut_2.webp"],
     desc:"依据 BIM/图纸在现场完成轴线、边线与标高放样定位，全站仪机身带提手、键盘屏与激光头。",
     parts:"提手框架 · 机身壳 · 激光望远镜 · 操作屏/按键 · 天线 · 基座",
     ops:"设站校核基准；按图纸投射放样线；与图纸复核点位偏差。",
@@ -421,6 +427,25 @@ GROUPS.forEach(g=>{
     r.tags.forEach(t=>tag.appendChild(el("span",null,t)));
     pic.append(img,no,tag);
     if(r.model) pic.appendChild(el("span","badge3d","3D 模型"));
+    const allShots=[r.photo].concat(r.views||[]).filter(Boolean);
+    if(allShots.length>1){
+      const shots=el("div","shots");
+      allShots.forEach((src,i)=>{
+        const b=el("button", i===0 ? "shot on" : "shot");
+        b.type="button";
+        b.setAttribute("aria-label","切换参考图 "+(i+1));
+        const t=document.createElement("img"); t.src=src; t.alt=""; t.loading="lazy"; t.decoding="async";
+        b.appendChild(t);
+        b.addEventListener("click",(ev)=>{
+          ev.stopPropagation(); ev.preventDefault();
+          img.src=src; img.alt=r.name+"参考图 "+(i+1);
+          shots.querySelectorAll(".shot").forEach(x=>x.classList.remove("on"));
+          b.classList.add("on");
+        });
+        shots.appendChild(b);
+      });
+      pic.appendChild(shots);
+    }
     const body=el("div","body");
     body.appendChild(el("div","name",r.name));
     body.appendChild(el("div","en",r.en));
