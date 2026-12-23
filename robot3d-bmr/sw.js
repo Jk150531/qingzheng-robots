@@ -1,6 +1,6 @@
 /* 3D 展厅离线缓存：模型 cache-first（第二次打开直接读盘），页面与脚本 network-first（保证能更新）
    注意：换了模型文件一定要把 VER 改掉，否则用户手里还是旧模型。 */
-const VER = 'r3d-bmr6';
+const VER = 'r3d-bmr7';
 const CACHE = 'robot3d-' + VER;
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
