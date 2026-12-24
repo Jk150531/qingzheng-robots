@@ -408,7 +408,11 @@ function el(tag, cls, text){
 /* 图片加载加固：jsDelivr 镜像优先 -> 本站同源 -> 破图替换为占位文案 */
 const CDN="https://cdn.jsdelivr.net/gh/Jk150531/qingzheng-robots@main/";
 function wireShot(im, path){
-  const tries=[CDN+path, path];
+  const sm=path.indexOf("assets/img/views/")===-1 ? path.replace("assets/img/","assets/img/sm/").replace(/\.jpg$/,".webp") : null;
+  const tries=[];
+  if(sm) tries.push(CDN+sm);
+  if(sm) tries.push(sm);
+  tries.push(CDN+path); tries.push(path);
   let k=0;
   im.dataset.src=tries[0];
   im.addEventListener("error",()=>{
