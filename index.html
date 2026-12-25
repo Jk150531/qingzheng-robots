@@ -405,12 +405,91 @@ function el(tag, cls, text){
   return e;
 }
 /* 图片加载加固：jsDelivr 镜像优先 -> 本站同源 -> 破图替换为占位文案 */
+/* 国内 CDN（豆包图床）直连，微信/移动弱网优先走这里 */
+const DCDN={
+"assets/img/bmr.jpg":"https://aka.doubaocdn.com/s/5qzoZY7wId",
+"assets/img/coat.jpg":"https://aka.doubaocdn.com/s/k6IfrzmyjJ",
+"assets/img/facade.jpg":"https://aka.doubaocdn.com/s/CxjmtI00G8",
+"assets/img/grind.jpg":"https://aka.doubaocdn.com/s/JpQ7VCLFJH",
+"assets/img/layOut.jpg":"https://aka.doubaocdn.com/s/10JsBdY2ma",
+"assets/img/level.jpg":"https://aka.doubaocdn.com/s/om08hDrh5c",
+"assets/img/measure.jpg":"https://aka.doubaocdn.com/s/wyA1hVRmYu",
+"assets/img/paint.jpg":"https://aka.doubaocdn.com/s/kUPZTPZ1Cx",
+"assets/img/panelInstall.jpg":"https://aka.doubaocdn.com/s/c7rqOvpJUU",
+"assets/img/panelMove.jpg":"https://aka.doubaocdn.com/s/dO19qjlNlj",
+"assets/img/pipeDetect.jpg":"https://aka.doubaocdn.com/s/ubeBoQKdLb",
+"assets/img/pipeRepair.jpg":"https://aka.doubaocdn.com/s/RVzijY1Er4",
+"assets/img/putty.jpg":"https://aka.doubaocdn.com/s/fW6TgKyZm4",
+"assets/img/screed.jpg":"https://aka.doubaocdn.com/s/FUZeDCTDwI",
+"assets/img/shaftbox.jpg":"https://aka.doubaocdn.com/s/k1UZQkJgnU",
+"assets/img/tile.jpg":"https://aka.doubaocdn.com/s/0meCDM09vL",
+"assets/img/trowel.jpg":"https://aka.doubaocdn.com/s/x7t5a9jPk6",
+"assets/img/yulong.jpg":"https://aka.doubaocdn.com/s/EJHdYFlxC4",
+"assets/img/views/bmr_1.webp":"https://aka.doubaocdn.com/s/8MTZm2zSdJ",
+"assets/img/views/bmr_2.webp":"https://aka.doubaocdn.com/s/uZQnYgpAZX",
+"assets/img/views/coat_1.webp":"https://aka.doubaocdn.com/s/2coutH40Vp",
+"assets/img/views/coat_2.webp":"https://aka.doubaocdn.com/s/0Xd1n9E62B",
+"assets/img/views/facade_1.webp":"https://aka.doubaocdn.com/s/FAMcXbEg8S",
+"assets/img/views/facade_2.webp":"https://aka.doubaocdn.com/s/NfiJwOvaU7",
+"assets/img/views/grind_1.webp":"https://aka.doubaocdn.com/s/AZC6eKhwyU",
+"assets/img/views/grind_2.webp":"https://aka.doubaocdn.com/s/3K1VH2JHVr",
+"assets/img/views/layOut_1.webp":"https://aka.doubaocdn.com/s/8NU5uc4G9f",
+"assets/img/views/layOut_2.webp":"https://aka.doubaocdn.com/s/XI16rGncjQ",
+"assets/img/views/level_1.webp":"https://aka.doubaocdn.com/s/uYVsVCpJ8F",
+"assets/img/views/level_2.webp":"https://aka.doubaocdn.com/s/gzU3bX52et",
+"assets/img/views/measure_1.webp":"https://aka.doubaocdn.com/s/BRihh0zHmL",
+"assets/img/views/measure_2.webp":"https://aka.doubaocdn.com/s/IBfczwcbuY",
+"assets/img/views/paint_1.webp":"https://aka.doubaocdn.com/s/2OfCFgqIXg",
+"assets/img/views/paint_2.webp":"https://aka.doubaocdn.com/s/ncNuQo4Fjw",
+"assets/img/views/panelInstall_1.webp":"https://aka.doubaocdn.com/s/SpjmMy58np",
+"assets/img/views/panelInstall_2.webp":"https://aka.doubaocdn.com/s/7x0swW3MYM",
+"assets/img/views/panelMove_1.webp":"https://aka.doubaocdn.com/s/tADvSCxxx3",
+"assets/img/views/panelMove_2.webp":"https://aka.doubaocdn.com/s/0x0iipxXUQ",
+"assets/img/views/pipeDetect_1.webp":"https://aka.doubaocdn.com/s/ZZ9IKvUARn",
+"assets/img/views/pipeDetect_2.webp":"https://aka.doubaocdn.com/s/Y1RRabWd0S",
+"assets/img/views/pipeRepair_1.webp":"https://aka.doubaocdn.com/s/eShOxttBUJ",
+"assets/img/views/pipeRepair_2.webp":"https://aka.doubaocdn.com/s/qwQkUibrZE",
+"assets/img/views/putty_1.webp":"https://aka.doubaocdn.com/s/ZAUJaUaJl4",
+"assets/img/views/putty_2.webp":"https://aka.doubaocdn.com/s/ASB72UEXVl",
+"assets/img/views/screed_1.webp":"https://aka.doubaocdn.com/s/eq35WyrgYU",
+"assets/img/views/screed_2.webp":"https://aka.doubaocdn.com/s/9fivEt3jQK",
+"assets/img/views/shaftbox_1.webp":"https://aka.doubaocdn.com/s/9Ixen1Ib8N",
+"assets/img/views/shaftbox_2.webp":"https://aka.doubaocdn.com/s/PMcJJOaqN7",
+"assets/img/views/tile_1.webp":"https://aka.doubaocdn.com/s/VoOAejZ2sR",
+"assets/img/views/tile_2.webp":"https://aka.doubaocdn.com/s/5O3v8OYwsV",
+"assets/img/views/trowel_1.webp":"https://aka.doubaocdn.com/s/H3hDK8ePQz",
+"assets/img/views/trowel_2.webp":"https://aka.doubaocdn.com/s/d3nTGi5UTo",
+"assets/img/views/yulong_1.webp":"https://aka.doubaocdn.com/s/FT1musQktT",
+"assets/img/views/yulong_2.webp":"https://aka.doubaocdn.com/s/gxXmER0U2R",
+"assets/img/sm/panelInstall.webp":"https://aka.doubaocdn.com/s/DTmDqZwU2t",
+"assets/img/sm/putty.webp":"https://aka.doubaocdn.com/s/7MeuKSVGZL",
+"assets/img/sm/measure.webp":"https://aka.doubaocdn.com/s/wIXhz35ROJ",
+"assets/img/sm/grind.webp":"https://aka.doubaocdn.com/s/V3Dy8Ja0tl",
+"assets/img/sm/level.webp":"https://aka.doubaocdn.com/s/nVScpS3L9P",
+"assets/img/sm/layOut.webp":"https://aka.doubaocdn.com/s/1NbIlsXCEF",
+"assets/img/sm/bmr.webp":"https://aka.doubaocdn.com/s/icn6bk8E7a",
+"assets/img/sm/coat.webp":"https://aka.doubaocdn.com/s/JlZQ2yqRVV",
+"assets/img/sm/paint.webp":"https://aka.doubaocdn.com/s/dsBOVcTbXB",
+"assets/img/sm/tile.webp":"https://aka.doubaocdn.com/s/i7hG5EwaVP",
+"assets/img/sm/trowel.webp":"https://aka.doubaocdn.com/s/LuKsWWwijC",
+"assets/img/sm/panelMove.webp":"https://aka.doubaocdn.com/s/xjQwRlSmgg",
+"assets/img/sm/shaftbox.webp":"https://aka.doubaocdn.com/s/cxfVHJi5YB",
+"assets/img/sm/facade.webp":"https://aka.doubaocdn.com/s/OQsIAShGOE",
+"assets/img/sm/screed.webp":"https://aka.doubaocdn.com/s/UgHNYGrXls",
+"assets/img/sm/yulong.webp":"https://aka.doubaocdn.com/s/Tvygh6s6ts",
+"assets/img/sm/pipeRepair.webp":"https://aka.doubaocdn.com/s/BLhx25SRCu",
+"assets/img/sm/pipeDetect.webp":"https://aka.doubaocdn.com/s/Cjb5mR63Ka"
+};
 const CDN="https://cdn.jsdelivr.net/gh/Jk150531/qingzheng-robots@main/";
 function wireShot(im, path){
   const sm=path.indexOf("assets/img/views/")===-1 ? path.replace("assets/img/","assets/img/sm/").replace(/\.jpg$/,".webp") : null;
   const tries=[];
-  if(sm){ tries.push(sm); tries.push(CDN+sm); }
+  const d1=DCDN[path]||null, d0=(sm&&DCDN[sm])||null;
+  if(d1) tries.push(d1);
+  if(d0) tries.push(d0);
+  if(sm) tries.push(sm);
   tries.push(path); tries.push(CDN+path);
+  if(sm) tries.push(CDN+sm);
   let k=0, timer=null;
   const arm=()=>{
     clearTimeout(timer);
