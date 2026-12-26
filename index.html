@@ -183,6 +183,9 @@ footer b{color:var(--sub)}
   *{animation:none!important;transition:none!important}
   .card,.case{opacity:1!important;translate:0 0!important}
 }
+/* SPLATENTRY */
+.card .modelBtn.splatBtn{margin-top:10px;border-color:rgba(90,200,140,.55);color:#8fe3b4;background:rgba(20,44,32,.55)}
+.card .modelBtn.splatBtn:hover{background:rgba(26,64,44,.85);border-color:rgba(120,230,170,.9);color:#b6f5d0}
 </style>
 </head>
 <body>
@@ -519,6 +522,12 @@ GROUPS.forEach(g=>{
       card.setAttribute("role","link");
       card.addEventListener("click",e=>{ if(e.target.closest("a")) return; location.href=r.model; });
       card.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); location.href=r.model; } });
+    }
+/* SPLATENTRY-JS */
+    if(r.splat){
+      const sb=el("a","modelBtn splatBtn","实拍泼溅档 →");
+      sb.href=r.splat; sb.setAttribute("aria-label",r.name+" 实拍泼溅档");
+      body.appendChild(sb);
     }
     card.append(pic,body);
     cards.appendChild(card);
