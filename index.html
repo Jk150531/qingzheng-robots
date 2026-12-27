@@ -185,6 +185,8 @@ footer b{color:var(--sub)}
 }
 /* SPLATENTRY */
 .card .modelBtn.splatBtn{margin-top:10px;border-color:rgba(90,200,140,.55);color:#8fe3b4;background:rgba(20,44,32,.55)}
+.card .modelBtn.realBtn{margin-top:10px;border-color:rgba(98,164,232,.55);color:#9dc9f2;background:rgba(20,34,54,.55)}
+.card .modelBtn.realBtn:hover{background:rgba(26,52,84,.9);border-color:rgba(130,196,255,.9);color:#c3e2ff}
 .card .modelBtn.splatBtn:hover{background:rgba(26,64,44,.85);border-color:rgba(120,230,170,.9);color:#b6f5d0}
 </style>
 </head>
@@ -251,6 +253,7 @@ const ROBOTS = [
     parts:"四轮越野底盘 · 激光信号柱 · 振捣/刮板机构 · 发动机舱 · 控制系统 · 供电系统",
     ops:"作业前点检设备与场地；机器人负责大面积整平，人工补边角、模板边与钢筋密集区；完成后覆盖成品保护。",
     model:"robot3d-level/",
+    real:"robot-real/level/",
     tags:["振捣","刮平","激光找平"] },
   { id:"screed", group:"楼地面混凝土类", anchor:"floor", name:"混凝土抹平机器人", en:"SCREED FINISHING",
     photo:"assets/img/screed.jpg", views:["assets/img/views/screed_1.webp","assets/img/views/screed_2.webp"],
@@ -290,6 +293,7 @@ const ROBOTS = [
   { id:"coat", group:"装饰装修类", anchor:"decor", name:"地坪涂敷机器人", en:"COATING APPLICATOR",
     photo:"assets/img/coat.jpg", views:["assets/img/views/coat_1.webp","assets/img/views/coat_2.webp"],
     model:"robot3d-coat/",
+    real:"robot-real/coat/",
     desc:"基面上自动涂敷地坪漆，粉色机身配前伸摆臂与涂敷辊/刮板，控制涂层厚度与均匀度。",
     parts:"轮式底盘 · 机身涂料箱 · 摆臂支架 · 涂敷辊架 · 路径规划系统",
     ops:"基面干燥清洁；按路径往返涂敷；避免漏涂、堆积与交界接槎。",
@@ -522,6 +526,12 @@ GROUPS.forEach(g=>{
       card.setAttribute("role","link");
       card.addEventListener("click",e=>{ if(e.target.closest("a")) return; location.href=r.model; });
       card.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); location.href=r.model; } });
+    }
+/* REALENTRY-JS */
+    if(r.real){
+      const rb=el("a","modelBtn realBtn","真机实拍 →");
+      rb.href=r.real; rb.setAttribute("aria-label",r.name+" 真机实拍");
+      body.appendChild(rb);
     }
 /* SPLATENTRY-JS */
     if(r.splat){
