@@ -158,5 +158,25 @@
 <link rel="preload" href="assets/model.glb" as="fetch" type="application/octet-stream" crossorigin fetchpriority="low" media="(pointer: fine)">
 <script type="module" src="./assets/app.js?v=4"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<!-- DIRBACK-START -->
+<script>/* DIRBACK-JS 直链兜底：从站外点进来的 3D 页也能回机型目录 */
+(function(){
+  function fix(){
+    var g=document.getElementById('btnBack');
+    if(!g||g.getAttribute('data-dirback'))return;
+    if(getComputedStyle(g).display==='none'){
+      var c=g.cloneNode(true);
+      c.setAttribute('data-dirback','1');
+      c.style.display='';
+      c.title='返回机型目录';
+      c.onclick=function(){location.href='../index.html#robots';};
+      g.parentNode.replaceChild(c,g);
+    }
+  }
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(fix,0);setTimeout(fix,400);setTimeout(fix,1500);});
+  window.addEventListener('load',function(){setTimeout(fix,0);setTimeout(fix,600);});
+})();
+</script>
+<!-- DIRBACK-END -->
 </body>
 </html>
